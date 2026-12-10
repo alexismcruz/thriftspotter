@@ -7,6 +7,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import Footer from "@/components/Footer";
 import { HeaderGarland, SideOrnaments } from "@/components/ChristmasDecor";
+import MobileNav from "@/components/MobileNav";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
@@ -58,13 +59,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </svg>
               ThriftSpotter
             </Link>
-            <nav className="flex gap-6 text-sm text-stone-600">
+            <nav className="hidden md:flex gap-6 text-sm text-stone-600">
               <Link href="/" className="hover:text-brand-600 transition-colors">Browse</Link>
               <Link href="/shop-online" className="hover:text-brand-600 transition-colors">Shop Online</Link>
               <Link href="/advertise" className="hover:text-brand-600 transition-colors font-medium text-brand-600">Advertise</Link>
               <Link href="/blog" className="hover:text-brand-600 transition-colors">Blog</Link>
               <Link href="/about" className="hover:text-brand-600 transition-colors">About</Link>
             </nav>
+            <MobileNav />
           </div>
           <HeaderGarland />
         </header>

@@ -5,6 +5,8 @@ import { US_STATES, stateFromSlug, slugify } from "@/lib/utils";
 import { STATE_CENTERS, getStateZoom } from "@/lib/state-centers";
 import ShopMapWrapper from "@/components/ShopMapWrapper";
 import FeaturedBanner from "@/components/FeaturedBanner";
+import GuideLinks from "@/components/GuideLinks";
+import { getPostsForState } from "@/lib/blog";
 import BusinessRequestModal from "@/components/BusinessRequestModal";
 import type { Metadata } from "next";
 
@@ -135,6 +137,12 @@ export default async function StatePage({ params }: Props) {
           ))}
         </div>
       )}
+
+      {/* City guides from the blog for this state */}
+      <GuideLinks
+        posts={getPostsForState(params.state).slice(0, 6)}
+        heading={`📖 ${stateName} thrifting guides`}
+      />
 
       {/* Featured banner */}
       <div className="mb-8">

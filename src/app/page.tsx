@@ -3,6 +3,8 @@ import SearchBar from "@/components/SearchBar";
 import StateGrid from "@/components/StateGrid";
 import ShopCard from "@/components/ShopCard";
 import ProductCarousel from "@/components/ProductCarousel";
+import GuideLinks from "@/components/GuideLinks";
+import { getLatestPosts } from "@/lib/blog";
 import Link from "next/link";
 import { stateSlug, slugify } from "@/lib/utils";
 
@@ -194,6 +196,14 @@ export default async function HomePage() {
             </div>
           </section>
         )}
+
+        {/* Latest blog guides — homepage is the most-crawled page, so this gets new posts discovered fast */}
+        <GuideLinks
+          posts={getLatestPosts(6)}
+          heading="📖 Latest thrifting guides"
+          subheading="City guides, seasonal tips, and where to find the good stuff"
+          showAllLink
+        />
 
         {/* How it works */}
         <section className="bg-gradient-to-br from-brand-50 to-teal-50 rounded-3xl p-8 sm:p-12 border border-brand-100">

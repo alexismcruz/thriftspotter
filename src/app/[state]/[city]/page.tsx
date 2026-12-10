@@ -4,6 +4,8 @@ import { prisma } from "@/lib/db";
 import { US_STATES, stateFromSlug, stateSlug, slugify } from "@/lib/utils";
 import ShopCard from "@/components/ShopCard";
 import FeaturedBanner from "@/components/FeaturedBanner";
+import GuideLinks from "@/components/GuideLinks";
+import { getPostsForCity } from "@/lib/blog";
 import type { Metadata } from "next";
 
 const PAGE_SIZE = 21;
@@ -231,6 +233,14 @@ export default async function CityPage({ params, searchParams }: Props) {
         <p className="text-stone-600 text-sm leading-relaxed mb-6 max-w-3xl">
           {cityIntro}
         </p>
+      )}
+
+      {/* City guides from the blog — page 1 only */}
+      {page === 1 && (
+        <GuideLinks
+          posts={getPostsForCity(params.state, params.city)}
+          heading={`📖 ${cityName} thrifting guides`}
+        />
       )}
 
       {/* Category filter pills */}

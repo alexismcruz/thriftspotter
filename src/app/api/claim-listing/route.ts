@@ -1,14 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
+// Form input is interpolated into email HTML — escape it so the claim form
+// can't be used to inject links/markup into mail sent from our domain.
+function esc(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(req: NextRequest) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   try {
     const body = await req.json();
-    const { shopName, shopSlug, ownerName, email, phone, message } = body;
+    const shopName = esc(body.shopName);
+    const ownerName = esc(body.ownerName);
+    const email = esc(body.email);
+    const message = body.message ? esc(body.message) : "";
+    const shopSlug = String(body.shopSlug ?? "").replace(/[^a-z0-9-]/gi, "");
 
-    if (!ownerName || !email) {
-      return NextResponse.json({ error: "Name and email are required." }, { status: 400 });
+    if (!body.ownerName || !body.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(body.email))) {
+      return NextResponse.json({ error: "Name and a valid email are required." }, { status: 400 });
     }
 
     const shopUrl = `https://www.thriftspotter.com/shop/${shopSlug}`;
@@ -17,8 +32,8 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from: "ThriftSpotter <noreply@thriftspotter.com>",
       to: "hello@thriftspotter.com",
-      replyTo: email,
-      subject: `Claim Listing: ${shopName}`,
+      replyTo: String(body.email).trim(),
+      subject: `Claim Listing: ${body.shopName ?? ""}`,
       html: `
         <div style="font-family:system-ui,sans-serif;max-width:600px;margin:0 auto;color:#1c1917">
           <div style="background:#0d9488;padding:24px 32px;border-radius:12px 12px 0 0">
@@ -58,8 +73,8 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from: "ThriftSpotter <noreply@thriftspotter.com>",
       replyTo: "hello@thriftspotter.com",
-      to: email,
-      subject: `We received your claim for ${shopName}`,
+      to: String(body.email).trim(),
+      subject: `We received your claim for ${body.shopName ?? "your listing"}`,
       html: `
         <div style="font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;color:#1c1917">
           <div style="background:#0d9488;padding:24px 32px;border-radius:12px 12px 0 0">
@@ -75,8 +90,18 @@ export async function POST(req: NextRequest) {
               <ol style="margin:8px 0 0;padding-left:20px;color:#134e4a;font-size:13px;line-height:1.8">
                 <li>We verify your ownership of the business</li>
                 <li>We update your listing with your correct info</li>
-                <li>You get featured placement in your city — free</li>
+                <li>Your listing shows your verified details, so local shoppers can find and reach you</li>
               </ol>
+            </div>
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:16px 20px;margin-bottom:24px">
+              <p style="margin:0 0 6px;font-size:14px;color:#78350f;font-weight:600">🔗 Help more shoppers find you</p>
+              <p style="margin:0 0 10px;font-size:13px;color:#92400e;line-height:1.6">
+                Add a link to your ThriftSpotter page on your website, Facebook page, or Instagram bio.
+                It helps your listing show up higher when people search for thrift stores near you.
+              </p>
+              <p style="margin:0;font-size:13px;background:white;border:1px dashed #fcd34d;border-radius:6px;padding:8px 10px;word-break:break-all;color:#0d9488">
+                ${shopUrl}
+              </p>
             </div>
             <p style="color:#44403c;font-size:14px;line-height:1.6;margin:0 0 24px">
               In the meantime, you can view your current listing here:

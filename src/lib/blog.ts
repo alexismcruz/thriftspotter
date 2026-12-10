@@ -159,7 +159,7 @@ Use ThriftSpotter to browse all thrift stores in Houston and surrounding suburbs
     city: "New York City",
     state: "NY",
     stateSlug: "new-york",
-    citySlug: "new-york-city",
+    citySlug: "new-york", // matches the live city page /new-york/new-york
     imageUrl: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1200&h=500&fit=crop",
     imageAlt: "New York City street view",
     content: `
@@ -1039,4 +1039,20 @@ Great costumes are built, not bought — and it all starts with the right base p
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
+}
+
+const newestFirst = (a: BlogPost, b: BlogPost) => b.publishedAt.localeCompare(a.publishedAt);
+
+/** Guides written about one specific city (matched on its URL slugs). */
+export function getPostsForCity(stateSlug: string, citySlug: string): BlogPost[] {
+  return BLOG_POSTS.filter((p) => p.stateSlug === stateSlug && p.citySlug === citySlug).sort(newestFirst);
+}
+
+/** Guides about any city in a state. */
+export function getPostsForState(stateSlug: string): BlogPost[] {
+  return BLOG_POSTS.filter((p) => p.stateSlug === stateSlug).sort(newestFirst);
+}
+
+export function getLatestPosts(n: number): BlogPost[] {
+  return [...BLOG_POSTS].sort(newestFirst).slice(0, n);
 }
