@@ -3,7 +3,7 @@ import { BLOG_POSTS } from "@/lib/blog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Thrift Store Blog | ThriftSpotter",
+  title: "Thrift Store Blog",
   description: "Tips, guides, and city-by-city breakdowns for thrift store shoppers across the US. Find the best secondhand deals in your city.",
   alternates: { canonical: "https://www.thriftspotter.com/blog" },
 };
@@ -13,8 +13,18 @@ export default function BlogPage() {
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   );
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.thriftspotter.com" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.thriftspotter.com/blog" },
+    ],
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <nav className="text-sm text-stone-500 mb-6">
         <Link href="/" className="hover:text-brand-600">Home</Link>
         <span className="mx-2">›</span>

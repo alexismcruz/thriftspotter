@@ -6,6 +6,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import Footer from "@/components/Footer";
+import { HeaderGarland, SideOrnaments } from "@/components/ChristmasDecor";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
 <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans`}>
+        <SideOrnaments />
         <header className="bg-white border-b border-stone-200 sticky top-0 z-50">
           <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2 font-heading font-bold text-brand-600 tracking-tight text-xl">
@@ -64,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/about" className="hover:text-brand-600 transition-colors">About</Link>
             </nav>
           </div>
+          <HeaderGarland />
         </header>
 
         <main>{children}</main>

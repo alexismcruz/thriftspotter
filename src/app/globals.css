@@ -24,3 +24,23 @@
     box-shadow: 0 8px 24px -4px rgba(0,0,0,0.10);
   }
 }
+
+/* ── Holiday decor (ChristmasDecor.tsx) ───────────────────────── */
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.xmas-sway {
+  transform-origin: top center;
+  animation: xmas-sway 3.2s ease-in-out infinite;
+}
+.xmas-twinkle {
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-sway, .xmas-twinkle { animation: none; }
+}

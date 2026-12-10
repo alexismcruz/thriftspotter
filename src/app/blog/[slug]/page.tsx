@@ -177,7 +177,7 @@ export default function BlogPostPage({ params }: Props) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://www.thriftspotter.com" },
       { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.thriftspotter.com/blog" },
-      { "@type": "ListItem", position: 3, name: post.title },
+      { "@type": "ListItem", position: 3, name: post.title, item: canonical },
     ],
   };
 
