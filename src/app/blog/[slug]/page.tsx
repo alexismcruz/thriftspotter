@@ -41,7 +41,12 @@ function renderInline(text: string, keyPrefix: number): React.ReactNode {
   return parts.map((part, i) => {
     const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
     if (linkMatch) {
-      const isAffiliate = linkMatch[2].includes("campid=") || linkMatch[2].includes("tag=") || linkMatch[2].includes("therealreal");
+      const isAffiliate =
+        linkMatch[2].includes("campid=") ||
+        linkMatch[2].includes("tag=") ||
+        linkMatch[2].includes("therealreal") ||
+        // CJ Affiliate tracking domains (e.g. Abracadabra NYC)
+        /\b(kqzyfj|jdoqocy|tkqlhce|dpbolvw|anrdoezrs)\.(com|net)\b/.test(linkMatch[2]);
       return (
         <a
           key={`${keyPrefix}-${i}`}
@@ -188,7 +193,15 @@ export default function BlogPostPage({ params }: Props) {
       }
     : null;
 
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+  // Same-category posts first (so series like the holiday city guides cross-link), then newest.
+  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug)
+    .sort((a, b) => {
+      const aSame = a.category && a.category === post.category ? 1 : 0;
+      const bSame = b.category && b.category === post.category ? 1 : 0;
+      if (aSame !== bSame) return bSame - aSame;
+      return b.publishedAt.localeCompare(a.publishedAt);
+    })
+    .slice(0, 4);
 
   return (
     <>

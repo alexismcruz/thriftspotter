@@ -1,3 +1,5 @@
+import { ORNAMENT_CITY_POSTS } from "./blog-ornaments";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -1032,6 +1034,7 @@ Great costumes are built, not bought — and it all starts with the right base p
 [Find thrift stores near you →](https://www.thriftspotter.com/near-me) and start building your best costume yet. 🎃
     `.trim(),
   },
+  ...ORNAMENT_CITY_POSTS,
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
