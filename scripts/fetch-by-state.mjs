@@ -1,4 +1,5 @@
 /**
+ * DEPRECATED: overpass-api.de has banned our IP. Use scripts/osm/ instead (see its README).
  * Fetches vintage + consignment shops state by state to avoid Overpass timeouts.
  * Run: node --env-file=.env scripts/fetch-by-state.mjs
  */

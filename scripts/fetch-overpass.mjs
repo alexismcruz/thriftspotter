@@ -1,4 +1,5 @@
 /**
+ * DEPRECATED: overpass-api.de has banned our IP. Use scripts/osm/ instead (see its README).
  * Fetches US thrift stores from OpenStreetMap Overpass API.
  * Run: node scripts/fetch-overpass.mjs
  * Output: scripts/data/overpass.json
