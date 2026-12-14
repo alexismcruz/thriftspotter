@@ -254,7 +254,7 @@ export default async function ShopPage({ params }: Props) {
         <p className="text-2xl mb-3">🏪</p>
         <h3 className="font-bold text-stone-900 text-lg mb-2">Is this your business?</h3>
         <p className="text-stone-500 text-sm mb-5 max-w-md mx-auto">
-          Claim your listing to update your info and get featured at the top of search results in {shop.city}.
+          Claim your free listing to keep your address, phone number and website up to date for shoppers in {shop.city}.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <ClaimListingButton shopName={shop.name} shopSlug={shop.slug} />

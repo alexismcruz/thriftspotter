@@ -81,7 +81,7 @@ export default function ClaimListingButton({ shopName, shopSlug }: Props) {
                   <ol className="text-xs text-brand-600 space-y-1 list-decimal list-inside">
                     <li>We verify your ownership</li>
                     <li>We update your listing with correct info</li>
-                    <li>You get featured placement in your city — free</li>
+                    <li>Your free listing shows your correct details to local shoppers</li>
                   </ol>
                 </div>
                 <button
