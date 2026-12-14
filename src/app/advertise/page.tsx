@@ -29,26 +29,13 @@ const PLANS = [
     features: [
       "Everything in Basic",
       "Pinned to top of city page",
+      "Shown first in search results for your city",
       "⭐ Sponsored badge",
-      "Featured banner placement",
-      "Priority in search results",
+      "Custom description of your store",
+      "Can also appear on our homepage and your state page",
     ],
     cta: "Get Featured",
     highlighted: true,
-  },
-  {
-    name: "Premium Sponsor",
-    price: "$29.50/mo",
-    description: "Maximum visibility across the entire state.",
-    features: [
-      "Everything in Featured",
-      "State page banner placement",
-      "Homepage featured section",
-      "Custom business description",
-      "Monthly performance report",
-    ],
-    cta: "Go Premium",
-    highlighted: false,
   },
 ];
 
@@ -86,17 +73,11 @@ export default function AdvertisePage() {
 
       {/* Pricing */}
       <h2 className="text-2xl font-bold text-center mb-8">Simple, transparent pricing</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-14 items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-14 items-stretch max-w-3xl mx-auto">
         {PLANS.map((plan) => (
           <div
             key={plan.name}
-            id={
-              plan.name === "Featured Listing"
-                ? "featured"
-                : plan.name === "Premium Sponsor"
-                ? "premium"
-                : undefined
-            }
+            id={plan.name === "Featured Listing" ? "featured" : undefined}
             className={`group rounded-2xl border p-6 flex flex-col transition-all duration-200 hover:scale-105 hover:shadow-xl hover:bg-brand-600 hover:border-brand-500 scroll-mt-24 ${
               plan.highlighted
                 ? "border-brand-500 bg-brand-600 shadow-lg"
@@ -105,7 +86,7 @@ export default function AdvertisePage() {
           >
             {plan.highlighted && (
               <span className="text-xs font-bold bg-white text-brand-600 px-3 py-1 rounded-full self-start mb-4">
-                Most Popular
+                Recommended
               </span>
             )}
             <h3 className={`text-xl font-bold mb-1 ${
@@ -139,11 +120,6 @@ export default function AdvertisePage() {
                 <PayPalSubscribeButton planId="P-9JJ64136PU5034937NILO52I" containerId="paypal-featured" />
                 <p className="text-xs text-center mt-2 text-brand-200">No contracts. Cancel anytime.</p>
               </>
-            ) : plan.name === "Premium Sponsor" ? (
-              <>
-                <PayPalSubscribeButton planId="P-6BY101962J9092244NILO7YI" containerId="paypal-premium" dark />
-                <p className={`text-xs text-center mt-2 text-stone-400 group-hover:text-brand-200`}>No contracts. Cancel anytime.</p>
-              </>
             ) : (
               <ListingRequestButton />
             )}
@@ -155,7 +131,7 @@ export default function AdvertisePage() {
       <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden mb-14">
         <div className="px-8 py-6 border-b border-stone-100">
           <h2 className="text-2xl font-bold text-stone-900 mb-1">What's the difference?</h2>
-          <p className="text-stone-500 text-sm">See exactly what you get with each plan</p>
+          <p className="text-stone-500 text-sm">See exactly what a Featured listing adds</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -164,20 +140,18 @@ export default function AdvertisePage() {
                 <th className="text-left px-6 py-3 font-medium text-stone-500 border-b border-stone-100 w-1/2">Feature</th>
                 <th className="text-center px-4 py-3 font-medium text-stone-500 border-b border-stone-100">Free</th>
                 <th className="text-center px-4 py-3 font-medium text-brand-700 border-b border-brand-100 bg-brand-50">Featured · $14.50/mo</th>
-                <th className="text-center px-4 py-3 font-medium text-stone-500 border-b border-stone-100">Premium · $29.50/mo</th>
               </tr>
             </thead>
             <tbody>
               {[
-                { feature: "Listed in directory", free: true, featured: true, premium: true },
-                { feature: "Address & phone number", free: true, featured: true, premium: true },
-                { feature: "Website link", free: true, featured: true, premium: true },
-                { feature: "Custom description", free: false, featured: true, premium: true },
-                { feature: "Pinned to top of city page", free: false, featured: true, premium: true },
-                { feature: "⭐ Featured badge", free: false, featured: true, premium: true },
-                { feature: "State page banner", free: false, featured: false, premium: true },
-                { feature: "Monthly performance report", free: false, featured: false, premium: true },
-              ].map(({ feature, free, featured, premium }, i) => (
+                { feature: "Listed in directory", free: true, featured: true },
+                { feature: "Address & phone number", free: true, featured: true },
+                { feature: "Website link", free: true, featured: true },
+                { feature: "Pinned to top of city page", free: false, featured: true },
+                { feature: "Shown first in city search results", free: false, featured: true },
+                { feature: "⭐ Sponsored badge", free: false, featured: true },
+                { feature: "Custom description", free: false, featured: true },
+              ].map(({ feature, free, featured }, i) => (
                 <tr key={feature} className={i % 2 === 0 ? "bg-white" : "bg-stone-50/50"}>
                   <td className="px-6 py-3.5 text-stone-700 font-medium border-b border-stone-100">{feature}</td>
                   <td className="px-4 py-3.5 text-center border-b border-stone-100">
@@ -185,9 +159,6 @@ export default function AdvertisePage() {
                   </td>
                   <td className="px-4 py-3.5 text-center border-b border-brand-100 bg-brand-50/40">
                     {featured ? <span className="text-brand-600 font-bold text-base">✓</span> : <span className="text-stone-300">—</span>}
-                  </td>
-                  <td className="px-4 py-3.5 text-center border-b border-stone-100">
-                    {premium ? <span className="text-brand-600 font-bold text-base">✓</span> : <span className="text-stone-300">—</span>}
                   </td>
                 </tr>
               ))}
@@ -204,7 +175,7 @@ export default function AdvertisePage() {
         <h2 className="text-2xl font-bold mb-8 text-center">How it works</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
           {[
-            { step: "1", title: "Subscribe", desc: "Choose your plan and subscribe securely via PayPal. Takes less than 2 minutes." },
+            { step: "1", title: "Subscribe", desc: "Subscribe securely via PayPal. Takes less than 2 minutes." },
             { step: "2", title: "We set it up", desc: "We feature your listing within 24 hours, no tech skills needed." },
             { step: "3", title: "Shoppers find you", desc: "Your business appears at the top when people search your area." },
           ].map(({ step, title, desc }) => (

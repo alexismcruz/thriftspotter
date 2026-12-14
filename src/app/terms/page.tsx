@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  const lastUpdated = "August 3, 2026";
+  const lastUpdated = "December 14, 2026";
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
@@ -37,7 +37,7 @@ export default function TermsPage() {
           <p>
             ThriftSpotter is a free online directory of thrift stores, consignment shops, vintage stores,
             and secondhand retailers across the United States. Basic listings are free and require no
-            account. Business owners may optionally purchase a Featured or Premium subscription for
+            account. Business owners may optionally purchase a Featured subscription for
             enhanced visibility, as described on our{" "}
             <Link href="/advertise" className="text-brand-600 hover:underline">Advertise</Link> page.
           </p>
@@ -61,7 +61,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-bold text-stone-900 mb-3">4. Paid Subscriptions</h2>
           <p>
-            Featured and Premium listings are recurring monthly subscriptions. Current pricing is shown on
+            Featured listings are recurring monthly subscriptions. Current pricing is shown on
             our <Link href="/advertise" className="text-brand-600 hover:underline">Advertise</Link> page and
             at checkout. By subscribing, you authorize us (through our payment processor) to charge your
             payment method the applicable amount each month until you cancel.
@@ -90,7 +90,7 @@ export default function TermsPage() {
             <a href="mailto:hello@thriftspotter.com" className="text-brand-600 hover:underline">
               hello@thriftspotter.com
             </a>
-            . When you cancel, your Featured or Premium placement remains active until the end of the
+            . When you cancel, your Featured placement remains active until the end of the
             current billing period, after which it reverts to a free basic listing. Payments already made
             are non-refundable except where required by law, though we are happy to review individual
             situations in good faith.
